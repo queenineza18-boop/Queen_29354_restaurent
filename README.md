@@ -128,21 +128,25 @@ Queen_29354_restaurent/
 └── tools/                     make_proposal_docx.ps1, make_erd.py
 ```
 
-## 8. The phases
+## 8. Phase 0 — find the data
 
-**Phase 0 — find the data.** Research log with six verified sources (two papers, one
+Research log with six verified sources (two papers, one
 official statistic, one existing system, one dataset, one technical reference), a real
 openly licensed dataset downloaded to `data/raw/`, a two-page proposal and a twelve-slide
 deck. The innovation option (user interface, Oracle APEX) is named here. Phase 0 stops at
 the download: it chooses the source, it does not describe or clean it.
 
-**Phase I — business process model.** The order-to-payment path, drawn as a diagram with a
+## 9. Phase I — business process model
+
+The order-to-payment path, drawn as a diagram with a
 written explanation, both in [`docs/business_process/`](docs/business_process). The diagram
 is drawn shape by shape and the explanation written by hand, so only the exported PDFs and
 the tool link live in the repository. The tool name and the share link still have to be
 filled in.
 
-**Phase II — data sourcing, normalisation, logical design.** Four deliverables:
+## 10. Phase II — data sourcing, normalisation, logical design
+
+Four deliverables:
 
 - [`data/dataset_card.md`](data/dataset_card.md) — where each file came from, its licence, its format, what one record means, and the quality checks with counts.
 - [`docs/design/normalization.md`](docs/design/normalization.md) — UNF → 1NF → 2NF → 3NF on real receipts, the dependency removed at each split, and the field-by-field mapping.
@@ -156,9 +160,10 @@ the rupiah; the 16 that do not are those loyalty rows. Line prices are not in th
 `ORDER_LINE.unit_price` comes from `MENU_ITEM` at sale time. Nothing was cleaned in place —
 every defect is written down for the load.
 
-**Phase III — the pluggable database.** Five numbered scripts in
-[`database/setup/`](database/setup), each with a header naming the student, ID, group and
-project:
+## 11. Phase III — the pluggable database
+
+Five numbered scripts in [`database/setup/`](database/setup), each with a header naming the
+student, ID, group and project:
 
 | Script | Does |
 | --- | --- |
@@ -172,8 +177,9 @@ Archive logging is shown but not switched on the lab server: it needs `SYSDBA`, 
 mounted, and a restart of the whole container database, so the four statements are in the
 script as comments for a local installation only. Screenshots go in `screenshots/`.
 
-**Phase IV — implementation.** The tables, PL/SQL and APEX pages from §2, §5 and §6,
-loaded with the rows Phase II counted.
+## 12. Phase IV — implementation
+
+The tables, PL/SQL and APEX pages from §2, §5 and §6, loaded with the rows Phase II counted.
 
 ## References
 
