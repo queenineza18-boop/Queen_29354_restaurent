@@ -85,7 +85,7 @@ CREATE OR REPLACE DIRECTORY rosts_stage AS '/home/oracle/rosts_stage';
 
 -- ---------------------------------------------------------------------------
 -- 3. External tables - the CSV is read as if it were a table
---    OPTIONALLY ENCLOSED BY '\"' because the catalogue description column
+--    OPTIONALLY ENCLOSED BY '"' because the catalogue description column
 --    contains commas. LRTRIM removes the carriage return from Windows files.
 -- ---------------------------------------------------------------------------
 BEGIN
@@ -120,7 +120,7 @@ ORGANIZATION EXTERNAL (
     BADFILE     rosts_stage:'receipt.bad'
     DISCARDFILE rosts_stage:'receipt.dsc'
     LOGFILE     rosts_stage:'receipt.log'
-    FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '\"' LRTRIM
+    FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LRTRIM
   )
   LOCATION ('pos_shop001_2025-01-02.csv',
             'pos_shop001_2025-01-03.csv',
@@ -147,7 +147,7 @@ ORGANIZATION EXTERNAL (
     BADFILE     rosts_stage:'product.bad'
     DISCARDFILE rosts_stage:'product.dsc'
     LOGFILE     rosts_stage:'product.log'
-    FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '\"' LRTRIM
+    FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LRTRIM
   )
   LOCATION ('products_catalog.csv')
 )
