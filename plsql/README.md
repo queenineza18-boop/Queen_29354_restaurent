@@ -17,11 +17,21 @@ script, numbered in the order it must be run.
 | `analytics/` | Window-function queries, each with its business question |
 | `triggers/` | Phase VI triggers and the weekday/holiday function |
 
-## Answers to the design questions
+## Design answers
 
-The eight design questions of Phase V are answered in
-[`docs/design/plsql_design.md`](../docs/design/plsql_design.md). Read that
-file first; the code follows the decisions written there.
+The eight design questions of Phase V will be answered in
+`docs/design/plsql_design.md`, file by file, before the code is written:
+
+1. Which business problem does each subprogram solve, and why does the logic
+   live in the database?
+2. How does the code survive a change in column type or size (`%TYPE`)?
+3. Which values may change later (tax rate, loyalty rate) and where are they
+   stored?
+4. Which Oracle errors can each subprogram raise, and what does the user see?
+5. Where does `COMMIT` happen: in the procedure or in the caller?
+6. What does each window-function result tell the business?
+7. How do we prove that every object compiled without errors?
+8. What naming convention is used, and why does it matter?
 
 ## Naming convention
 
